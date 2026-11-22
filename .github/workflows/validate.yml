@@ -1,0 +1,29 @@
+name: Validate portfolio
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate local references
+        run: python scripts/validate_site.py
+
+      - name: Start local site
+        run: python -m http.server 4173 --bind 127.0.0.1 &
+
+      - name: Verify main and 404 pages
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:4173/index.html > /dev/null
+          curl --fail --silent --show-error http://127.0.0.1:4173/404.html > /dev/null
