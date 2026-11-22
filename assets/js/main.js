@@ -30,8 +30,22 @@
   /**
    * Easy on scroll event listener 
    */
+  const scrollListeners = new Set()
+  let scrollFrameRequested = false
+  let scrollListenerAttached = false
   const onscroll = (el, listener) => {
-    el.addEventListener('scroll', listener)
+    scrollListeners.add(listener)
+    if (scrollListenerAttached) return
+
+    scrollListenerAttached = true
+    el.addEventListener('scroll', () => {
+      if (scrollFrameRequested) return
+      scrollFrameRequested = true
+      window.requestAnimationFrame(() => {
+        scrollFrameRequested = false
+        scrollListeners.forEach(handler => handler())
+      })
+    }, { passive: true })
   }
 
   /**
@@ -108,9 +122,12 @@
    * Mobile nav toggle
    */
   on('click', '.mobile-nav-toggle', function (e) {
-    select('#navbar').classList.toggle('navbar-mobile')
+    const navbar = select('#navbar')
+    const isOpen = navbar.classList.toggle('navbar-mobile')
     this.classList.toggle('bi-list')
     this.classList.toggle('bi-x')
+    this.setAttribute('aria-expanded', String(isOpen))
+    this.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation')
   })
 
   /**
@@ -136,6 +153,8 @@
         let navbarToggle = select('.mobile-nav-toggle')
         navbarToggle.classList.toggle('bi-list')
         navbarToggle.classList.toggle('bi-x')
+        navbarToggle.setAttribute('aria-expanded', 'false')
+        navbarToggle.setAttribute('aria-label', 'Open navigation')
       }
       scrollto(this.hash)
     }
@@ -241,17 +260,6 @@
   animatedElements.forEach(el => {
     animationObserver.observe(el);
   });
-
-  /**
-   * Parallax effect on hero section
-   */
-  const heroSection = select('.hero-visual');
-  if (heroSection) {
-    window.addEventListener('scroll', () => {
-      const scrollPosition = window.scrollY;
-      heroSection.style.backgroundPosition = `center ${scrollPosition * 0.5}px`;
-    });
-  }
 
   /**
    * Enhanced button hover ripple effect

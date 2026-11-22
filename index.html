@@ -47,14 +47,16 @@
             <h1 class="logo"><a href="index.html">Port<span>Folio</span></a></h1>
 
             <nav id="navbar" class="navbar">
-                <ul>
+                <ul id="navbar-links">
                     <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
                     <li><a class="nav-link scrollto" href="#about">About</a></li>
                     <li><a class="nav-link scrollto" href="#experience">Experience</a></li>
                     <li><a class="nav-link scrollto" href="#Projects">Projects</a></li>
+                    <li><a class="nav-link scrollto" href="#travel">Travel</a></li>
                     <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
                 </ul>
-                <i class="bi bi-list mobile-nav-toggle"></i>
+                <button class="bi bi-list mobile-nav-toggle" type="button" aria-label="Open navigation"
+                    aria-expanded="false" aria-controls="navbar-links"></button>
             </nav>
             <!-- .navbar -->
 
@@ -65,6 +67,79 @@
     <!-- ======= Hero Section ======= -->
     <section id="hero" class="hero route hero-visual">
         <div class="overlay-itro"></div>
+        <div class="hero-flight-deck" aria-hidden="true">
+            <svg class="hero-flight-art" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice">
+                <defs>
+                    <path id="hero-flight-path"
+                        d="M-100 156 C100 88 190 152 330 122 S550 82 690 138 S900 190 1045 126 S1270 84 1540 152" />
+                    <path id="hero-flight-mobile-path"
+                        d="M520 25 C590 15 640 40 690 55 S820 100 900 105" />
+                </defs>
+                <g class="hero-stars" fill="#d9f6f1">
+                    <circle cx="142" cy="111" r="2" />
+                    <circle cx="275" cy="250" r="1.5" />
+                    <circle cx="398" cy="91" r="1.5" />
+                    <circle cx="572" cy="269" r="2" />
+                    <circle cx="804" cy="95" r="1.5" />
+                    <circle cx="1003" cy="263" r="1.5" />
+                    <circle cx="1176" cy="102" r="2" />
+                    <circle cx="1327" cy="244" r="1.5" />
+                </g>
+                <use href="#hero-flight-path" class="hero-flight-route" />
+                <use href="#hero-flight-mobile-path"
+                    class="hero-flight-route hero-flight-route-mobile" />
+                <g class="hero-plane">
+                    <animateMotion begin="-11s" dur="22s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#hero-flight-path" />
+                    </animateMotion>
+                    <g transform="rotate(90) scale(0.9)">
+                        <path
+                            d="M0-30c-5 0-5 5-5 10v12L-27 4v6l22-6v15l-7 6v4l12-4 12 4v-4l-7-6V4l22 6V4L5-8v-12c0-5 0-10-5-10Z"
+                            fill="#fff2ca" />
+                        <path d="M-2-24h4v2h-4z" fill="#49647b" />
+                    </g>
+                </g>
+                <g class="hero-plane hero-plane-mobile">
+                    <animateMotion begin="-9s" dur="18s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#hero-flight-mobile-path" />
+                    </animateMotion>
+                    <g class="hero-plane-mobile-shape" transform="rotate(90) scale(1)">
+                        <path
+                            d="M0-30c-5 0-5 5-5 10v12L-27 4v6l22-6v15l-7 6v4l12-4 12 4v-4l-7-6V4l22 6V4L5-8v-12c0-5 0-10-5-10Z"
+                            fill="#fff2ca" />
+                        <path d="M-2-24h4v2h-4z" fill="#49647b" />
+                    </g>
+                </g>
+            </svg>
+            <div class="hero-sidecar">
+                <div class="hero-code-window">
+                    <div class="hero-window-bar">
+                        <span class="hero-window-dots"><i></i><i></i><i></i></span>
+                        <span>weekend-plan.js</span>
+                        <span class="hero-window-mark">JS</span>
+                    </div>
+                    <pre><code><span class="code-keyword">const</span> nextTrip = {
+  <span class="code-property">destination</span>: <span class="code-string">"somewhere new"</span>,
+  <span class="code-property">playlist</span>: <span class="code-string">"on repeat"</span>,
+  <span class="code-property">mood</span>: <span class="code-string">"curious"</span>
+};</code></pre>
+                    <div class="hero-code-footer"><span></span> always exploring</div>
+                </div>
+                <div class="hero-audio-window">
+                    <div class="hero-audio-copy">
+                        <span>AFTER-HOURS LOOP</span>
+                        <strong>Code · Travel · Music</strong>
+                    </div>
+                    <div class="hero-waveform" aria-hidden="true">
+                        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="hero-destination scrollto" href="#travel">
+            <i class="bi bi-stars"></i> EXPLORE MY TRAVEL JOURNAL
+            <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+        </a>
         <div class="hero-content display-table">
             <div class="table-cell">
                 <div class="container text-center">
@@ -366,6 +441,108 @@
         </section>
         <!-- End Projects Section -->
 
+        <!-- ======= Travel Section ======= -->
+        <section id="travel" class="travel-section sect-pt4 route">
+            <div class="container">
+                <div class="title-box text-center">
+                    <p class="travel-eyebrow">LIFE BEYOND THE SCREEN</p>
+                    <h3 class="title-a text-white">My Travel Journal</h3>
+                    <div class="line-mf"></div>
+                </div>
+                <div class="travel-card">
+                    <div class="travel-copy">
+                        <span class="travel-kicker"><i class="bi bi-compass"></i> ALWAYS UP FOR AN ADVENTURE</span>
+                        <h2>Collecting moments,<br><span>not just milestones.</span></h2>
+                        <p>
+                            When I’m away from code, I love finding a new trail, taking the scenic route, and
+                            discovering places that make me pause and take it all in.
+                        </p>
+                        <div class="travel-interests" aria-label="Travel interests">
+                            <span><i class="bi bi-tree"></i> Mountain trails</span>
+                            <span><i class="bi bi-water"></i> Quiet coastlines</span>
+                            <span><i class="bi bi-signpost-split"></i> Roads less travelled</span>
+                        </div>
+                        <p class="travel-signoff"><i class="bi bi-geo-alt-fill"></i> The next stop is always an adventure.</p>
+                        <a class="travel-cta scrollto" href="#travel-scene">
+                            Take me to the scenic route <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                    <div id="travel-scene" class="travel-scene">
+                        <svg class="travel-landscape" viewBox="0 0 900 440" role="img"
+                            aria-labelledby="travel-art-title travel-art-description">
+                            <title id="travel-art-title">A little animated mountain escape</title>
+                            <desc id="travel-art-description">A golden sun, drifting clouds, layered mountains, and a winding trail.</desc>
+                            <defs>
+                                <linearGradient id="travel-sky" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#142d50" />
+                                    <stop offset="100%" stop-color="#318d9a" />
+                                </linearGradient>
+                                <radialGradient id="travel-sun-glow">
+                                    <stop offset="0%" stop-color="#ffd98a" stop-opacity=".45" />
+                                    <stop offset="100%" stop-color="#ffd98a" stop-opacity="0" />
+                                </radialGradient>
+                                <linearGradient id="travel-mountain-back" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#839fb2" />
+                                    <stop offset="100%" stop-color="#49657b" />
+                                </linearGradient>
+                                <linearGradient id="travel-mountain-front" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#28656b" />
+                                    <stop offset="100%" stop-color="#123b4b" />
+                                </linearGradient>
+                                <path id="travel-flight-path" d="M80 143 C210 65 310 196 438 124 S660 73 824 137" />
+                            </defs>
+                            <rect width="900" height="440" fill="url(#travel-sky)" />
+                            <circle class="travel-sun-glow" cx="690" cy="120" r="115" fill="url(#travel-sun-glow)" />
+                            <circle cx="690" cy="120" r="39" fill="#ffd98a" />
+                            <g class="travel-cloud travel-cloud-one" fill="#e1f4ef" opacity=".8">
+                                <ellipse cx="187" cy="112" rx="45" ry="13" />
+                                <circle cx="169" cy="103" r="19" />
+                                <circle cx="194" cy="96" r="25" />
+                                <circle cx="218" cy="106" r="17" />
+                            </g>
+                            <g class="travel-cloud travel-cloud-two" fill="#d2e8e7" opacity=".55">
+                                <ellipse cx="510" cy="84" rx="39" ry="11" />
+                                <circle cx="495" cy="77" r="16" />
+                                <circle cx="516" cy="70" r="21" />
+                                <circle cx="538" cy="79" r="14" />
+                            </g>
+                            <use href="#travel-flight-path" class="travel-flight-route" />
+                            <g class="travel-plane">
+                                <animateMotion dur="18s" repeatCount="indefinite" rotate="auto">
+                                    <mpath href="#travel-flight-path" />
+                                </animateMotion>
+                                <g transform="rotate(90)">
+                                    <path
+                                        d="M0-30c-5 0-5 5-5 10v12L-27 4v6l22-6v15l-7 6v4l12-4 12 4v-4l-7-6V4l22 6V4L5-8v-12c0-5 0-10-5-10Z"
+                                        fill="#fff2ca" />
+                                    <path d="M-2-24h4v2h-4z" fill="#49647b" />
+                                </g>
+                            </g>
+                            <path d="M0 293 147 149 250 250 365 112 535 286 642 174 900 306V440H0Z"
+                                fill="url(#travel-mountain-back)" />
+                            <path d="m306 187 59-75 61 87-33-19-29 17-28-19-20 13zM602 226l40-52 57 61-30-13-24 13-21-14z"
+                                fill="#d8e8e6" opacity=".85" />
+                            <path d="M0 325 177 223 288 307 434 203 600 327 740 219 900 318V440H0Z"
+                                fill="url(#travel-mountain-front)" />
+                            <path d="M0 354Q145 316 283 357T566 350T900 348V440H0Z" fill="#102f3c" />
+                            <path d="M408 440c22-39 17-58-4-78s-18-37 10-53 40-35 22-57-12-33 10-47"
+                                fill="none" stroke="#f2bf6a" stroke-width="5" stroke-linecap="round"
+                                stroke-dasharray="3 12" opacity=".9" />
+                            <g class="travel-pines" fill="#0b2936">
+                                <path d="m89 380 20-48 20 48h-12l19 34H82l19-34z" />
+                                <path d="m774 376 18-43 18 43h-10l17 30h-50l17-30z" />
+                                <path d="m831 402 15-35 15 35h-8l13 24h-40l13-24z" />
+                            </g>
+                        </svg>
+                        <span class="travel-scene-label">
+                            <i class="bi bi-signpost-split"></i> TAKE THE SCENIC ROUTE
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Travel Section -->
+
         <!-- social section -->
         <section id="social" class="social-section py-5">
             <div class="container">
@@ -375,31 +552,35 @@
                 </div>
                 <div class="row g-4 justify-content-center">
                     <div class="col-6 col-sm-4 col-md-3">
-                        <a class="social-card" href="https://www.hackerrank.com/Athrval" target="_blank"
+                        <a class="social-card social-card--hackerrank" href="https://www.hackerrank.com/Athrval" target="_blank"
                             rel="noopener noreferrer">
                             <i class="bi bi-terminal"></i>
                             <h4>HackerRank</h4>
+                            <span class="social-card-action" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
                         </a>
                     </div>
                     <div class="col-6 col-sm-4 col-md-3">
-                        <a class="social-card" href="https://github.com/atharval1" target="_blank"
+                        <a class="social-card social-card--github" href="https://github.com/atharval1" target="_blank"
                             rel="noopener noreferrer">
                             <i class="bi bi-github"></i>
                             <h4>GitHub</h4>
+                            <span class="social-card-action" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
                         </a>
                     </div>
                     <div class="col-6 col-sm-4 col-md-3">
-                        <a class="social-card" href="https://www.linkedin.com/in/atharva-labhasetwar/" target="_blank"
+                        <a class="social-card social-card--linkedin" href="https://www.linkedin.com/in/atharva-labhasetwar/" target="_blank"
                             rel="noopener noreferrer">
                             <i class="bi bi-linkedin"></i>
                             <h4>LinkedIn</h4>
+                            <span class="social-card-action" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
                         </a>
                     </div>
                     <div class="col-6 col-sm-4 col-md-3">
-                        <a class="social-card" href="https://www.instagram.com/atharva_labhasetwar/" target="_blank"
+                        <a class="social-card social-card--instagram" href="https://www.instagram.com/atharva_labhasetwar/" target="_blank"
                             rel="noopener noreferrer">
                             <i class="bi bi-instagram"></i>
                             <h4>Instagram</h4>
+                            <span class="social-card-action" aria-hidden="true"><i class="bi bi-arrow-up-right"></i></span>
                         </a>
                     </div>
                 </div>
@@ -411,39 +592,32 @@
         <!-- ======= Contact Section ======= -->
         <section id="contact" class="contact-section sect-mt4 route">
             <div class="container">
-                <div class="row justify-content-between align-items-center">
-                    <div class="col-lg-8 mx-auto mb-4 mb-lg-0">
+                <div class="row justify-content-center align-items-center">
+                    <div class="col-xl-10 col-lg-11 mx-auto mb-4 mb-lg-0">
                         <div class="contact-card">
-                            <div class="title-box-2">
-                                <h2 class="title-left">Get in Touch</h2>
+                            <div class="contact-intro">
+                                <span class="contact-eyebrow"><i class="bi bi-chat-dots"></i> OPEN TO WHAT'S NEXT</span>
+                                <h2>Let’s make something<br><span>meaningful together.</span></h2>
+                                <p>I’m open to conversations about Java engineering, thoughtful products, and interesting opportunities.</p>
                             </div>
-                            <p class="lead">I’m available for roles in Java Full Stack development, microservices, and
-                                BFSI platforms. Use the form or email directly to connect.</p>
-                            <div class="contact-info-grid">
-                                <div class="contact-info-item">
-                                    <span class="bi bi-geo-alt"></span>
-                                    <div>
-                                        <h6>Location</h6>
-                                        <p>Pune, Maharashtra</p>
-                                    </div>
+                            <div class="contact-details">
+                                <a class="contact-email" href="mailto:atharva.ath12@gmail.com">
+                                    <span class="contact-detail-icon"><i class="bi bi-envelope"></i></span>
+                                    <span><small>DROP ME A LINE</small><strong>atharva.ath12@gmail.com</strong></span>
+                                    <i class="bi bi-arrow-up-right contact-email-arrow" aria-hidden="true"></i>
+                                </a>
+                                <div class="contact-location">
+                                    <span class="contact-detail-icon"><i class="bi bi-geo-alt"></i></span>
+                                    <span><small>CURRENTLY BASED IN</small><strong>Pune, Maharashtra</strong></span>
                                 </div>
-                                <div class="contact-info-item">
-                                    <span class="bi bi-envelope"></span>
-                                    <div>
-                                        <h6>Email</h6>
-                                        <p>atharva.ath12@gmail.com</p>
-                                    </div>
+                                <div class="contact-follow">
+                                    <a href="https://www.linkedin.com/in/atharva-labhasetwar/" target="_blank"
+                                        rel="noopener noreferrer" class="contact-link"><i class="bi bi-linkedin"></i>
+                                        LinkedIn</a>
+                                    <a href="https://github.com/atharval1" target="_blank" rel="noopener noreferrer"
+                                        class="contact-link"><i class="bi bi-github"></i> GitHub</a>
                                 </div>
                             </div>
-                            <div class="contact-follow">
-                                <a href="https://www.linkedin.com/in/atharva-labhasetwar/" target="_blank"
-                                    rel="noopener noreferrer" class="contact-link"><i class="bi bi-linkedin"></i>
-                                    LinkedIn</a>
-                                <a href="https://github.com/atharval1" target="_blank" rel="noopener noreferrer"
-                                    class="contact-link"><i class="bi bi-github"></i> GitHub</a>
-                            </div>
-
-
                         </div>
                     </div>
                 </div>
@@ -470,11 +644,15 @@
     <!-- End  Footer -->
 
     <div id="preloader"></div>
-    <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i
-            class="bi bi-arrow-up-short"></i></a>
+    <a href="#hero" class="back-to-top d-flex align-items-center justify-content-center"
+        aria-label="Back to top" title="Back to top">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <path d="M32 3c-5 0-6 6-6 12v13L7 38v8l19-5v10l-7 6v4l13-4 13 4v-4l-7-6V41l19 5v-8L38 28V15c0-6-1-12-6-12Z" />
+            <path class="back-to-top-plane-window" d="M30 10h4v8h-4z" />
+        </svg>
+    </a>
 
     <!-- Vendor JS Files -->
-    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
     <script src="assets/vendor/typed.js/typed.min.js" defer></script>
 
     <!-- Template Main JS File -->
