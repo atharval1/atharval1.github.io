@@ -1715,11 +1715,12 @@ a:hover {
 }
 
 .hero-sidecar {
-    bottom: clamp(5.5rem, 14vh, 8rem);
     display: grid;
     gap: 0.8rem;
     position: absolute;
     right: clamp(1.5rem, 7vw, 6rem);
+    top: 50%;
+    transform: translateY(-50%);
     width: min(27rem, 34vw);
 }
 
@@ -1888,13 +1889,24 @@ a:hover {
     z-index: 3;
 }
 
+@media (min-width: 768px) {
+    .hero .hero-content {
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 55%;
+    }
+}
+
 @media (max-width: 1399px) {
     .hero-sidecar {
-        bottom: 4.5rem;
+        bottom: auto;
         gap: 0;
-        left: clamp(1rem, 3vw, 2.5rem);
-        right: auto;
-        width: min(24rem, calc(50vw - 2rem));
+        left: auto;
+        right: clamp(1rem, 3vw, 2.5rem);
+        top: 50%;
+        transform: translateY(-50%);
+        width: min(24rem, 32vw);
     }
 
     .hero-code-window {
@@ -1945,6 +1957,7 @@ a:hover {
 
 @media (max-width: 767px) {
     .hero-sidecar {
+        top: auto;
         bottom: 4.5rem;
         left: 50%;
         right: auto;
@@ -2470,12 +2483,18 @@ footer .copyright {
 
 .social-icon ul {
     margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
 }
 
 .social-icon ul li {
-    display: inline;
+    display: block;
     padding: 0;
-    margin: 0 5px;
+    margin: 0;
 }
 
 .social-icon ul li a {
@@ -3564,13 +3583,13 @@ body[data-theme="light"] .project-card:hover .tech-chip {
     color: #1e5039;
 }
 
-body[data-theme="light"] .hero-buttons .button.bg-white {
+body[data-theme="light"] .hero-buttons .hero-button-primary {
     background-color: #fff !important;
     border-color: #39765c !important;
     color: #1f4633 !important;
 }
 
-body[data-theme="light"] .hero-buttons .button.bg-dark {
+body[data-theme="light"] .hero-button-secondary {
     background: linear-gradient(135deg, #2d5a45, #214433) !important;
     border-color: #2d5a45 !important;
     color: #f6fbf8 !important;
@@ -3651,7 +3670,7 @@ body[data-theme="light"] .timeline-item.is-visible::before {
 }
 
 .hero-buttons .button {
-    flex: 0 1 14.5rem;
+    flex: 0 1 13.75rem;
     margin: 0 !important;
     min-height: 3rem;
     min-width: 0;
@@ -3659,6 +3678,46 @@ body[data-theme="light"] .timeline-item.is-visible::before {
     width: auto;
     font-size: clamp(0.95rem, 1.1vw, 1.05rem);
     line-height: 1.3;
+}
+
+.hero-button-primary,
+.hero-button-secondary {
+    align-items: center;
+    display: inline-flex;
+    gap: 0.55rem;
+    justify-content: center;
+}
+
+.about-resume-button {
+    font-size: 1rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+}
+
+.hero-button-primary {
+    background: linear-gradient(135deg, #b5f1e2, #8bdac8);
+    border-color: #8bdac8;
+    color: #10211d;
+}
+
+.hero-button-secondary {
+    background: rgba(8, 20, 27, 0.68);
+    border-color: rgba(156, 232, 217, 0.72);
+    color: #edf8f4;
+}
+
+.hero-button-primary:hover,
+.hero-button-primary:focus-visible {
+    background: linear-gradient(135deg, #c8f7eb, #9ce8d9);
+    border-color: #9ce8d9;
+    color: #10211d;
+}
+
+.hero-button-secondary:hover,
+.hero-button-secondary:focus-visible {
+    background: rgba(156, 232, 217, 0.16);
+    border-color: #9ce8d9;
+    color: #fff;
 }
 
 .hero-destination {
