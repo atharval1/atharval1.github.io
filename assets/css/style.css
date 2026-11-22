@@ -1180,50 +1180,6 @@ a:hover {
     opacity: 1;
 }
 
-/*------/ Prelaoder /------*/
-#preloader {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 9999;
-    overflow: hidden;
-    background: #fff;
-}
-
-#preloader:before {
-    content: "";
-    position: fixed;
-    top: calc(50% - 30px);
-    left: calc(50% - 30px);
-    border: 6px solid #f2f2f2;
-    border-top: 6px solid #0078ff;
-    border-radius: 50%;
-    width: 60px;
-    height: 60px;
-    -webkit-animation: animate-preloader 1s linear infinite;
-    animation: animate-preloader 1s linear infinite;
-}
-
-@-webkit-keyframes animate-preloader {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes animate-preloader {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(360deg);
-    }
-}
-
 /*------/ Button /------*/
 .button {
     display: inline-block;
@@ -2656,35 +2612,6 @@ footer .copyright {
     }
 }
 
-/* Hero Section Animations */
-.hero-title {
-    animation: fadeInDown 0.8s ease-out;
-    animation-delay: 0.2s;
-}
-
-.hero-pretitle {
-    animation: fadeInUp 0.8s ease-out;
-    animation-delay: 0.1s;
-}
-
-.hero-subtitle {
-    animation: fadeInUp 0.8s ease-out;
-    animation-delay: 0.3s;
-}
-
-.hero-buttons {
-    animation: fadeInUp 0.8s ease-out;
-    animation-delay: 0.4s;
-}
-
-.social-icon ul li a {
-    animation: scaleIn 0.6s ease-out;
-}
-
-.social-icon ul li:nth-child(1) a { animation-delay: 0.5s; }
-.social-icon ul li:nth-child(2) a { animation-delay: 0.6s; }
-.social-icon ul li:nth-child(3) a { animation-delay: 0.7s; }
-
 /* Section Title Animations */
 .title-box {
     animation: fadeInUp 0.7s ease-out;
@@ -2962,18 +2889,6 @@ footer .copyright {
     }
 }
 
-/* Header Animations */
-#header {
-    animation: slideInFromBottom 0.5s ease-out;
-}
-
-/* Mobile Responsive Animations */
-@media (max-width: 768px) {
-    .hero-title {
-        animation: fadeInDown 0.6s ease-out;
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
@@ -2990,5 +2905,273 @@ footer .copyright {
 
     .hero-plane {
         display: none !important;
+    }
+}
+
+/* Consistent typography, contrast, and interactive states */
+:root {
+    --accent: #9ce8d9;
+    --accent-strong: #83d8c5;
+    --accent-soft: rgba(156, 232, 217, 0.1);
+    --text-primary: #edf4f1;
+    --text-muted: #aebdb7;
+    --surface-hover: rgba(156, 232, 217, 0.075);
+    --surface-border-hover: rgba(156, 232, 217, 0.34);
+}
+
+body {
+    color: #d4dfda;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+a {
+    color: var(--accent-strong);
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.hero-pretitle,
+.title-s,
+.timeline-date,
+.info-label,
+.education-box h6,
+.frontend-expertise h6,
+.contact-note {
+    color: var(--accent-strong);
+}
+
+.title-a {
+    letter-spacing: -0.035em;
+}
+
+.line-mf,
+.navbar > ul > li > a:before,
+.skill-mf .progress .progress-bar {
+    background-color: var(--accent-strong);
+}
+
+.project-description,
+.expertise-text,
+.contact-intro p,
+.travel-copy > p:not(.travel-signoff) {
+    color: #bdcbc5;
+}
+
+.project-stack,
+.info-value,
+.timeline-role {
+    color: #b7c9c1;
+}
+
+.social-card--hackerrank { --profile-accent: #83c9a8; }
+.social-card--github { --profile-accent: #d0d8d4; }
+.social-card--linkedin { --profile-accent: #8bb9c5; }
+.social-card--instagram { --profile-accent: #c99eb3; }
+
+.contact-info-item,
+.contact-email,
+.contact-location,
+.contact-link,
+.travel-interests span {
+    border-color: rgba(156, 232, 217, 0.16);
+}
+
+.contact-detail-icon,
+.contact-info-item span,
+.expertise-icon {
+    color: var(--accent-strong);
+}
+
+.skill-mf span,
+.subtitle-a,
+.color-text-a {
+    color: var(--text-muted);
+}
+
+.info-card {
+    border-left-color: rgba(156, 232, 217, 0.55);
+}
+
+.info-label {
+    letter-spacing: 0.08em;
+}
+
+.travel-cta,
+.hero-destination {
+    border-color: rgba(156, 232, 217, 0.28);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #a5e8d8, #78cdbb);
+    box-shadow: 0 8px 20px rgba(95, 183, 162, 0.12);
+    color: #10211d;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+    background: linear-gradient(135deg, #b5f1e2, #8bdac8);
+    border-color: transparent;
+    box-shadow: 0 12px 26px rgba(95, 183, 162, 0.2);
+    color: #10211d;
+}
+
+.button:focus {
+    outline: none;
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.button:hover {
+    background-color: rgba(156, 232, 217, 0.16);
+    color: inherit;
+}
+
+.social-icon ul li a:hover {
+    background: var(--accent);
+    color: #10201e;
+}
+
+.back-to-top:focus-visible,
+.social-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .timeline-item,
+    .highlight-item,
+    .education-box,
+    .project-card,
+    .travel-route-stop,
+    .contact-email,
+    .contact-location,
+    .contact-link,
+    .travel-cta,
+    .social-icon ul li a,
+    .skill-chip {
+        transition:
+            transform 180ms ease,
+            background-color 180ms ease,
+            border-color 180ms ease,
+            box-shadow 180ms ease,
+            color 180ms ease;
+    }
+
+    .timeline-item:hover,
+    .highlight-item:hover,
+    .education-box:hover,
+    .info-card:hover,
+    .project-card:hover,
+    .travel-route-stop:hover,
+    .contact-email:hover,
+    .contact-link:hover,
+    .travel-cta:hover {
+        background-color: var(--surface-hover);
+        border-color: var(--surface-border-hover);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+        transform: translateY(-3px);
+    }
+
+    .skill-chip:hover {
+        background-color: var(--accent-soft);
+        border-color: var(--surface-border-hover);
+        color: var(--text-primary);
+        transform: translateY(-2px);
+    }
+
+    .contact-location:hover {
+        border-color: var(--surface-border-hover);
+    }
+
+    .social-icon ul li a:hover {
+        box-shadow: 0 0 0 4px rgba(156, 232, 217, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .about-img:hover img {
+        filter: saturate(1.05);
+        transform: scale(1.015);
+    }
+
+    .travel-cta:hover,
+    .contact-link:hover {
+        color: var(--text-primary);
+    }
+
+    .project-card:hover .project-title {
+        color: var(--accent);
+    }
+
+    .info-card:hover {
+        border-left-color: var(--accent);
+        transform: translateX(3px);
+    }
+
+    .info-card:hover .info-icon,
+    .expertise-item:hover .expertise-icon {
+        color: var(--accent);
+    }
+
+    .hero-destination:hover {
+        border-color: var(--accent);
+        color: var(--text-primary);
+        transform: translateY(-2px);
+    }
+}
+
+@media (max-width: 575px) {
+    body {
+        font-size: 0.96rem;
+    }
+
+    .title-a {
+        letter-spacing: -0.025em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a,
+    button,
+    .timeline-item,
+    .highlight-item,
+    .education-box,
+    .project-card,
+    .travel-route-stop,
+    .contact-email,
+    .contact-location,
+    .contact-link,
+    .travel-cta,
+    .social-icon ul li a,
+    .skill-chip,
+    .about-img img {
+        transition: none;
+    }
+}
+
+@media (hover: none) {
+    .info-card:hover,
+    .hero-destination:hover,
+    .contact-email:hover,
+    .travel-cta:hover {
+        transform: none;
     }
 }

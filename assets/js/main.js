@@ -172,29 +172,41 @@
   });
 
   /**
-   * Intro type effect
+   * Load the optional type effect after the initial page work has settled.
    */
   const typed = select('.typed')
-  if (typed) {
-    let typed_strings = typed.getAttribute('data-typed-items')
-    typed_strings = typed_strings.split(',')
-    new Typed('.typed', {
-      strings: typed_strings,
-      loop: true,
-      typeSpeed: 50,
-      backSpeed: 30,
-      backDelay: 1000
-    });
-  }
+  const typedStrings = typed?.getAttribute('data-typed-items')
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (typed && typedStrings && !prefersReducedMotion) {
+    const loadTypedEffect = () => {
+      const script = document.createElement('script')
+      script.src = 'assets/vendor/typed.js/typed.min.js'
+      script.async = true
+      script.onload = () => {
+        if (typeof window.Typed !== 'function') {
+          console.error('Typed.js loaded without exposing its constructor.')
+          return
+        }
 
-  /**
-   * Preloader
-   */
-  let preloader = select('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove()
-    });
+        new window.Typed(typed, {
+          strings: typedStrings.split(',').map(value => value.trim()),
+          loop: true,
+          typeSpeed: 50,
+          backSpeed: 30,
+          backDelay: 1000
+        })
+      }
+      script.onerror = () => {
+        console.error('Unable to load Typed.js; keeping the static hero subtitle.')
+      }
+      document.head.appendChild(script)
+    }
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(loadTypedEffect, { timeout: 1500 })
+    } else {
+      window.setTimeout(loadTypedEffect, 0)
+    }
   }
   /**
    * 3D tilt effect on cards and info blocks
