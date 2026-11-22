@@ -92,7 +92,7 @@
                     <animateMotion begin="-11s" dur="22s" repeatCount="indefinite" rotate="auto">
                         <mpath href="#hero-flight-path" />
                     </animateMotion>
-                    <g transform="rotate(90) scale(0.9)">
+                    <g class="hero-plane-shape" transform="rotate(90)">
                         <path
                             d="M0-30c-5 0-5 5-5 10v12L-27 4v6l22-6v15l-7 6v4l12-4 12 4v-4l-7-6V4l22 6V4L5-8v-12c0-5 0-10-5-10Z"
                             fill="#fff2ca" />
@@ -103,7 +103,7 @@
                     <animateMotion begin="-9s" dur="18s" repeatCount="indefinite" rotate="auto">
                         <mpath href="#hero-flight-mobile-path" />
                     </animateMotion>
-                    <g class="hero-plane-mobile-shape" transform="rotate(90) scale(1)">
+                    <g class="hero-plane-mobile-shape" transform="rotate(90)">
                         <path
                             d="M0-30c-5 0-5 5-5 10v12L-27 4v6l22-6v15l-7 6v4l12-4 12 4v-4l-7-6V4l22 6V4L5-8v-12c0-5 0-10-5-10Z"
                             fill="#fff2ca" />
@@ -463,80 +463,34 @@
                             <span><i class="bi bi-signpost-split"></i> Roads less travelled</span>
                         </div>
                         <p class="travel-signoff"><i class="bi bi-geo-alt-fill"></i> The next stop is always an adventure.</p>
-                        <a class="travel-cta scrollto" href="#travel-scene">
-                            Take me to the scenic route <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
+                        <a class="travel-cta scrollto" href="#travel-route">
+                            See the route I’m chasing <i class="bi bi-arrow-down-right" aria-hidden="true"></i>
                         </a>
                     </div>
-                    <div id="travel-scene" class="travel-scene">
-                        <svg class="travel-landscape" viewBox="0 0 900 440" role="img"
-                            aria-labelledby="travel-art-title travel-art-description">
-                            <title id="travel-art-title">A little animated mountain escape</title>
-                            <desc id="travel-art-description">A golden sun, drifting clouds, layered mountains, and a winding trail.</desc>
-                            <defs>
-                                <linearGradient id="travel-sky" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#142d50" />
-                                    <stop offset="100%" stop-color="#318d9a" />
-                                </linearGradient>
-                                <radialGradient id="travel-sun-glow">
-                                    <stop offset="0%" stop-color="#ffd98a" stop-opacity=".45" />
-                                    <stop offset="100%" stop-color="#ffd98a" stop-opacity="0" />
-                                </radialGradient>
-                                <linearGradient id="travel-mountain-back" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#839fb2" />
-                                    <stop offset="100%" stop-color="#49657b" />
-                                </linearGradient>
-                                <linearGradient id="travel-mountain-front" x1="0" y1="0" x2="0" y2="1">
-                                    <stop offset="0%" stop-color="#28656b" />
-                                    <stop offset="100%" stop-color="#123b4b" />
-                                </linearGradient>
-                                <path id="travel-flight-path" d="M80 143 C210 65 310 196 438 124 S660 73 824 137" />
-                            </defs>
-                            <rect width="900" height="440" fill="url(#travel-sky)" />
-                            <circle class="travel-sun-glow" cx="690" cy="120" r="115" fill="url(#travel-sun-glow)" />
-                            <circle cx="690" cy="120" r="39" fill="#ffd98a" />
-                            <g class="travel-cloud travel-cloud-one" fill="#e1f4ef" opacity=".8">
-                                <ellipse cx="187" cy="112" rx="45" ry="13" />
-                                <circle cx="169" cy="103" r="19" />
-                                <circle cx="194" cy="96" r="25" />
-                                <circle cx="218" cy="106" r="17" />
-                            </g>
-                            <g class="travel-cloud travel-cloud-two" fill="#d2e8e7" opacity=".55">
-                                <ellipse cx="510" cy="84" rx="39" ry="11" />
-                                <circle cx="495" cy="77" r="16" />
-                                <circle cx="516" cy="70" r="21" />
-                                <circle cx="538" cy="79" r="14" />
-                            </g>
-                            <use href="#travel-flight-path" class="travel-flight-route" />
-                            <g class="travel-plane">
-                                <animateMotion dur="18s" repeatCount="indefinite" rotate="auto">
-                                    <mpath href="#travel-flight-path" />
-                                </animateMotion>
-                                <g transform="rotate(90)">
-                                    <path
-                                        d="M0-30c-5 0-5 5-5 10v12L-27 4v6l22-6v15l-7 6v4l12-4 12 4v-4l-7-6V4l22 6V4L5-8v-12c0-5 0-10-5-10Z"
-                                        fill="#fff2ca" />
-                                    <path d="M-2-24h4v2h-4z" fill="#49647b" />
-                                </g>
-                            </g>
-                            <path d="M0 293 147 149 250 250 365 112 535 286 642 174 900 306V440H0Z"
-                                fill="url(#travel-mountain-back)" />
-                            <path d="m306 187 59-75 61 87-33-19-29 17-28-19-20 13zM602 226l40-52 57 61-30-13-24 13-21-14z"
-                                fill="#d8e8e6" opacity=".85" />
-                            <path d="M0 325 177 223 288 307 434 203 600 327 740 219 900 318V440H0Z"
-                                fill="url(#travel-mountain-front)" />
-                            <path d="M0 354Q145 316 283 357T566 350T900 348V440H0Z" fill="#102f3c" />
-                            <path d="M408 440c22-39 17-58-4-78s-18-37 10-53 40-35 22-57-12-33 10-47"
-                                fill="none" stroke="#f2bf6a" stroke-width="5" stroke-linecap="round"
-                                stroke-dasharray="3 12" opacity=".9" />
-                            <g class="travel-pines" fill="#0b2936">
-                                <path d="m89 380 20-48 20 48h-12l19 34H82l19-34z" />
-                                <path d="m774 376 18-43 18 43h-10l17 30h-50l17-30z" />
-                                <path d="m831 402 15-35 15 35h-8l13 24h-40l13-24z" />
-                            </g>
-                        </svg>
-                        <span class="travel-scene-label">
-                            <i class="bi bi-signpost-split"></i> TAKE THE SCENIC ROUTE
-                        </span>
+                    <div id="travel-route" class="travel-route-card">
+                        <div class="travel-route-heading">
+                            <span class="travel-route-icon"><i class="bi bi-signpost-split"></i></span>
+                            <span><small>WEEKEND MINDSET</small><strong>Leave room for the detour.</strong></span>
+                            <i class="bi bi-compass travel-route-compass" aria-hidden="true"></i>
+                        </div>
+                        <div class="travel-route-stops" aria-label="An open-ended travel route">
+                            <div class="travel-route-stop">
+                                <span class="travel-route-marker"><i class="bi bi-geo-alt-fill"></i></span>
+                                <span><small>START WITH A PLAN</small><strong>Pick a direction</strong></span>
+                                <span class="travel-route-step">01</span>
+                            </div>
+                            <div class="travel-route-stop">
+                                <span class="travel-route-marker"><i class="bi bi-signpost-split"></i></span>
+                                <span><small>TAKE THE SLOW ROAD</small><strong>Follow the view</strong></span>
+                                <span class="travel-route-step">02</span>
+                            </div>
+                            <div class="travel-route-stop">
+                                <span class="travel-route-marker"><i class="bi bi-sun"></i></span>
+                                <span><small>END SOMEWHERE NEW</small><strong>Keep the memory</strong></span>
+                                <span class="travel-route-step">03</span>
+                            </div>
+                        </div>
+                        <p class="travel-route-caption"><span></span> Destination: wherever the road feels right.</p>
                     </div>
                 </div>
             </div>

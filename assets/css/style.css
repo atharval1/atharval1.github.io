@@ -9,6 +9,14 @@ body {
     scroll-behavior: smooth;
 }
 
+:root {
+    --accent: #9ce8d9;
+    --accent-soft: rgba(156, 232, 217, 0.1);
+    --surface: rgba(24, 31, 31, 0.96);
+    --surface-raised: rgba(255, 255, 255, 0.045);
+    --surface-border: rgba(255, 255, 255, 0.1);
+}
+
 h1,h2,h3,h4,h5,h6 {
     color: #ffffff;
 }
@@ -105,7 +113,7 @@ a:hover {
 }
 
 .hero-pretitle {
-    font-size: 0.95rem;
+    font-size: clamp(0.74rem, 1.2vw, 0.95rem);
     letter-spacing: 0.4rem;
     text-transform: uppercase;
     color: #6dd5ed;
@@ -113,13 +121,13 @@ a:hover {
 }
 
 .hero-title {
-    font-size: 3rem;
+    font-size: clamp(1.55rem, 4vw, 2.5rem);
     font-weight: 700;
     letter-spacing: 0.02em;
 }
 
 .hero-subtitle {
-    font-size: 1.5rem;
+    font-size: clamp(1.05rem, 2.7vw, 2rem);
     font-weight: 400;
     color: #e5eeea;
 }
@@ -135,7 +143,7 @@ a:hover {
     border-radius: 50%;
     filter: blur(8px);
     pointer-events: none;
-    animation: floatOrb 14s ease-in-out infinite alternate;
+    animation: none;
 }
 
 .hero-buttons .button {
@@ -146,7 +154,6 @@ a:hover {
     position: relative;
     transform-style: preserve-3d;
     transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-    will-change: transform;
 }
 
 .tilt-card::before {
@@ -189,8 +196,8 @@ a:hover {
 
 .timeline-item {
     padding: 1.7rem 1.7rem 1.4rem;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: var(--surface-raised);
+    border: 1px solid var(--surface-border);
     border-radius: 1rem;
 }
 
@@ -208,8 +215,8 @@ a:hover {
 }
 
 .project-card {
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: var(--surface-raised);
+    border: 1px solid var(--surface-border);
     border-radius: 1.1rem;
     padding: 1.8rem;
     min-height: 100%;
@@ -273,8 +280,8 @@ a:hover {
 .info-card:nth-child(5) { animation-delay: 0.3s; }
 
 .info-card:hover {
-    transform: translateX(5px);
-    border-left-color: #00d9ff;
+    transform: translateY(-2px);
+    border-left-color: var(--accent);
 }
 
 .info-icon {
@@ -450,8 +457,8 @@ a:hover {
 
 .highlight-item {
     padding: 1rem 1.1rem;
-    background: rgba(255, 255, 255, 0.045);
-    border: 1px solid rgba(255, 255, 255, 0.09);
+    background: var(--surface-raised);
+    border: 1px solid var(--surface-border);
     border-radius: 0.85rem;
     color: #e6f3ff;
     line-height: 1.5;
@@ -659,77 +666,148 @@ a:hover {
         margin-right: 0.35rem;
     }
 
-    .travel-scene {
+    .travel-route-card {
         align-self: stretch;
-        background: #142d50;
-        border: 1px solid rgba(218, 243, 237, 0.16);
-        border-radius: 1.1rem;
-        isolation: isolate;
-        min-height: 20rem;
+        background:
+            radial-gradient(circle at 100% 0%, rgba(125, 221, 229, 0.09), transparent 34%),
+            linear-gradient(145deg, rgba(28, 36, 36, 0.96), rgba(15, 21, 21, 0.98));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1.15rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-width: 0;
         overflow: hidden;
+        padding: clamp(1.1rem, 3vw, 1.65rem);
         position: relative;
     }
 
-    .travel-landscape {
-        display: block;
-        height: 100%;
-        min-height: 20rem;
-        width: 100%;
-    }
-
-    .travel-sun-glow {
-        animation: travelSunGlow 5s ease-in-out infinite alternate;
-        transform-box: fill-box;
-        transform-origin: center;
-    }
-
-    .travel-cloud-one {
-        animation: travelCloudDrift 24s ease-in-out infinite alternate;
-    }
-
-    .travel-cloud-two {
-        animation: travelCloudDrift 31s ease-in-out -8s infinite alternate-reverse;
-    }
-
-    .travel-flight-route {
-        fill: none;
-        opacity: 0.52;
-        stroke: #fff2ca;
-        stroke-dasharray: 2 9;
-        stroke-linecap: round;
-        stroke-width: 2;
-    }
-
-    .travel-scene-label {
+    .travel-route-heading {
         align-items: center;
-        backdrop-filter: blur(8px);
-        background: rgba(9, 28, 40, 0.64);
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 999px;
-        bottom: 1rem;
-        color: #fff2ca;
+        display: flex;
+        gap: 0.85rem;
+        margin-bottom: 1.25rem;
+        min-width: 0;
+    }
+
+    .travel-route-icon {
+        align-items: center;
+        background: rgba(125, 221, 229, 0.1);
+        border: 1px solid rgba(125, 221, 229, 0.16);
+        border-radius: 0.8rem;
+        color: #9ce8d9;
         display: inline-flex;
-        font-size: 0.68rem;
+        flex: 0 0 2.8rem;
+        height: 2.8rem;
+        justify-content: center;
+    }
+
+    .travel-route-heading > span:nth-child(2),
+    .travel-route-stop > span:nth-child(2) {
+        display: grid;
+        gap: 0.25rem;
+        min-width: 0;
+    }
+
+    .travel-route-heading small,
+    .travel-route-stop small {
+        color: #a4b7b0;
+        font-size: 0.64rem;
         font-weight: 700;
-        gap: 0.45rem;
-        left: 1rem;
-        letter-spacing: 0.1em;
-        padding: 0.55rem 0.8rem;
+        letter-spacing: 0.11em;
+    }
+
+    .travel-route-heading strong {
+        color: #f0f5f2;
+        font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+        font-weight: 650;
+    }
+
+    .travel-route-compass {
+        color: rgba(156, 232, 217, 0.62);
+        font-size: 1.5rem;
+        margin-left: auto;
+    }
+
+    .travel-route-stops {
+        display: grid;
+        gap: 0.65rem;
+        position: relative;
+    }
+
+    .travel-route-stops::before {
+        background: linear-gradient(180deg, rgba(156, 232, 217, 0.58), rgba(156, 232, 217, 0.08));
+        content: "";
+        height: calc(100% - 2.25rem);
+        left: 1.25rem;
         position: absolute;
+        top: 1.15rem;
+        width: 1px;
     }
 
-    .travel-scene-label i {
-        font-size: 0.95rem;
+    .travel-route-stop {
+        align-items: center;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid rgba(255, 255, 255, 0.065);
+        border-radius: 0.8rem;
+        display: flex;
+        gap: 0.85rem;
+        min-width: 0;
+        padding: 0.65rem 0.75rem;
+        position: relative;
+        transition: background 0.2s ease, border-color 0.2s ease;
     }
 
-    @keyframes travelCloudDrift {
-        from { transform: translateX(-8px); }
-        to { transform: translateX(18px); }
+    .travel-route-marker {
+        align-items: center;
+        background: #192322;
+        border: 1px solid rgba(156, 232, 217, 0.3);
+        border-radius: 50%;
+        color: #9ce8d9;
+        display: inline-flex;
+        flex: 0 0 1.65rem;
+        height: 1.65rem;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
     }
 
-    @keyframes travelSunGlow {
-        from { opacity: 0.72; transform: scale(0.94); }
-        to { opacity: 1; transform: scale(1.08); }
+    .travel-route-marker i {
+        font-size: 0.75rem;
+    }
+
+    .travel-route-stop strong {
+        color: #e8efeb;
+        font-size: 0.86rem;
+        font-weight: 600;
+    }
+
+    .travel-route-step {
+        color: #83958e;
+        font: 0.68rem ui-monospace, SFMono-Regular, Consolas, monospace;
+        margin-left: auto;
+    }
+
+    .travel-route-caption {
+        align-items: center;
+        color: #a9bbb4;
+        display: flex;
+        font-size: 0.78rem;
+        gap: 0.55rem;
+        margin: 1rem 0 0;
+    }
+
+    .travel-route-caption span {
+        background: #9ce8d9;
+        border-radius: 50%;
+        box-shadow: 0 0 10px rgba(156, 232, 217, 0.45);
+        flex: 0 0 0.4rem;
+        height: 0.4rem;
+    }
+
+    .travel-route-stop:hover {
+        background: rgba(125, 221, 229, 0.07);
+        border-color: rgba(125, 221, 229, 0.2);
     }
 
     @media (max-width: 991px) {
@@ -741,10 +819,6 @@ a:hover {
             max-width: 38rem;
         }
 
-        .travel-scene,
-        .travel-landscape {
-            min-height: 18rem;
-        }
     }
 
     @media (max-width: 575px) {
@@ -761,27 +835,10 @@ a:hover {
             font-size: 2rem;
         }
 
-        .travel-scene,
-        .travel-landscape {
-            min-height: 14rem;
-        }
-
         .travel-interests span {
             font-size: 0.74rem;
         }
     }
-
-    @media (prefers-reduced-motion: reduce) {
-    .travel-sun-glow,
-    .travel-cloud-one,
-    .travel-cloud-two {
-        animation: none;
-    }
-
-    .travel-plane {
-        display: none;
-    }
-}
 
 @media (max-width: 767px) {
     .hero .hero-content {
@@ -798,13 +855,6 @@ a:hover {
         right: 50%;
         transform: translateX(50%);
         white-space: nowrap;
-    }
-    .hero-title {
-        font-size: 2.2rem;
-        line-height: 1.2;
-    }
-    .hero-subtitle {
-        font-size: 1.1rem;
     }
     .hero-buttons {
         display: grid;
@@ -823,7 +873,7 @@ a:hover {
         padding: 0.75rem 0.9rem;
     }
     .info-card:hover {
-        transform: translateX(3px);
+        transform: translateY(-2px);
     }
     .info-icon {
         width: 2.2rem;
@@ -883,6 +933,47 @@ a:hover {
     }
 }
 
+@media (max-width: 767px) {
+    .title-box {
+        margin-bottom: 2.25rem;
+    }
+
+    .title-left {
+        font-size: clamp(1.4rem, 5.5vw, 1.8rem);
+    }
+
+    .travel-copy h2 {
+        font-size: clamp(1.75rem, 7vw, 2rem);
+    }
+}
+
+@media (max-width: 767px) and (max-height: 700px) {
+    .hero .hero-content {
+        top: 40%;
+    }
+
+    .hero-pretitle {
+        margin-bottom: 0.55rem;
+    }
+
+    .hero .hero-title {
+        font-size: clamp(1.45rem, 6vw, 1.8rem);
+        margin-bottom: 0.35rem;
+    }
+
+    .hero .hero-subtitle {
+        font-size: clamp(0.98rem, 4vw, 1.15rem);
+    }
+
+    .hero-buttons {
+        margin-top: 0.7rem !important;
+    }
+
+    .hero .social-icon {
+        margin-top: 1rem !important;
+    }
+}
+
 /*--/ Sections /--*/
 
 .sect-4 {
@@ -914,8 +1005,9 @@ a:hover {
 
 .title-a {
     text-decoration: none;
-    font-size: 3rem;
+    font-size: clamp(1.7rem, 5vw, 3rem);
     font-weight: bold;
+    line-height: 1.12;
     text-transform: uppercase;
 }
 
@@ -1038,9 +1130,9 @@ a:hover {
     right: 15px;
     bottom: 15px;
     z-index: 996;
-    background: linear-gradient(145deg, #18c9df, #0879cf);
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    box-shadow: 0 8px 24px rgba(0, 176, 220, 0.3);
+    background: linear-gradient(145deg, #253735, #111a19);
+    border: 1px solid rgba(156, 232, 217, 0.35);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     width: 46px;
     height: 46px;
     border-radius: 50px;
@@ -1055,11 +1147,12 @@ a:hover {
 }
 
 .back-to-top-plane-window {
-    fill: #117eb5;
+    fill: #253735;
 }
 
 .back-to-top:hover {
-    box-shadow: 0 12px 30px rgba(0, 176, 220, 0.46);
+    border-color: rgba(156, 232, 217, 0.65);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
     transform: translateY(-3px);
 }
 
@@ -1284,7 +1377,7 @@ a:hover {
 .navbar a:hover,
 .navbar .active,
 .navbar li:hover>a {
-    color: #00b0dc;
+    color: #9ce8d9;
 }
 
 .navbar .dropdown ul {
@@ -1384,7 +1477,7 @@ a:hover {
 
 @media (max-width: 991px) {
     .mobile-nav-toggle {
-        display: block;
+        display: grid;
     }
     .navbar ul {
         display: none;
@@ -1466,6 +1559,7 @@ a:hover {
 .navbar-mobile > ul > li:nth-child(3) { animation-delay: 0.2s; }
 .navbar-mobile > ul > li:nth-child(4) { animation-delay: 0.25s; }
 .navbar-mobile > ul > li:nth-child(5) { animation-delay: 0.3s; }
+.navbar-mobile > ul > li:nth-child(6) { animation-delay: 0.35s; }
 
 @keyframes slideInMenuItems {
     from {
@@ -1567,7 +1661,7 @@ a:hover {
 }
 
 .navbar-mobile ul::-webkit-scrollbar-thumb:hover {
-    background: rgba(109, 213, 237, 0.6);
+    background: rgba(156, 232, 217, 0.52);
 }
 
 /*--------------------------------------------------------------
@@ -1583,10 +1677,9 @@ a:hover {
 .hero-visual {
     background: linear-gradient(135deg, #0b1115 0%, #152b2b 55%, #17615b 100%);
     background-repeat: no-repeat;
-    background-size: 200% 200%;
+    background-size: cover;
     position: relative;
     overflow: hidden;
-    animation: gradientShift 12s ease infinite;
 }
 
 .hero-visual::after {
@@ -1625,11 +1718,11 @@ a:hover {
 }
 
 .hero-stars circle:nth-child(odd) {
-    animation: heroStarTwinkle 3s ease-in-out infinite alternate;
+    opacity: 0.72;
 }
 
 .hero-stars circle:nth-child(even) {
-    animation: heroStarTwinkle 4s ease-in-out -1.5s infinite alternate-reverse;
+    opacity: 0.48;
 }
 
 .hero-flight-route {
@@ -1651,6 +1744,18 @@ a:hover {
 
 .hero-plane-mobile {
     display: none;
+}
+
+.hero-plane-shape {
+    transform: rotate(90deg) scale(0.85);
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.hero-plane-mobile-shape {
+    transform: rotate(90deg) scale(0.78);
+    transform-box: fill-box;
+    transform-origin: center;
 }
 
 .hero-sidecar {
@@ -1868,25 +1973,17 @@ a:hover {
     .hero-plane-mobile {
         display: inline;
     }
+}
 
-    .hero-plane:not(.hero-plane-mobile) g {
-        transform: rotate(90deg) scale(0.82);
-    }
-
+@media (max-width: 360px) {
     .hero-plane-mobile-shape {
-        transform: rotate(90deg) scale(0.85);
+        transform: rotate(90deg) scale(0.76);
     }
 }
 
-@media (max-width: 575px) {
+@media (min-width: 576px) and (max-width: 991px) {
     .hero-plane-mobile-shape {
-        transform: rotate(90deg) scale(1.15);
-    }
-}
-
-@media (max-width: 575px) and (max-height: 700px) {
-    .hero-plane-mobile-shape {
-        transform: rotate(90deg) scale(1.45);
+        transform: rotate(90deg) scale(0.76);
     }
 }
 
@@ -1935,24 +2032,17 @@ a:hover {
 .hero .hero-title {
     color: #fff;
     font-weight: 500;
-    font-size: 20px;
-}
-
-@media (min-width: 768px) {
-    .hero .hero-title {
-        font-size: 2.5rem;
-    }
+    font-size: clamp(1.55rem, 4vw, 2.5rem);
+    line-height: 1.15;
 }
 
 .hero .hero-subtitle {
-    font-size: 1.5rem;
+    font-size: clamp(1.05rem, 2.7vw, 2rem);
     font-weight: 500;
-}
-
-@media (min-width: 768px) {
-    .hero .hero-subtitle {
-        font-size: 2rem;
-    }
+    line-height: 1.35;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: min(100%, 38rem);
 }
 
 .hero .text-slider-items {
@@ -2416,23 +2506,6 @@ footer .copyright {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .hero-visual,
-    .hero-visual::after,
-    .hero-stars circle,
-    .hero-waveform i {
-        animation: none;
-    }
-
-    .hero-plane {
-        display: none;
-    }
-
-    .hero-plane-mobile {
-        display: none;
-    }
-}
-
 /* social-icons */
 .social-icon {
     text-align: center;
@@ -2462,12 +2535,13 @@ footer .copyright {
 }
 
 .social-icon ul li a:hover {
-    background: #00b0dc;
+    background: #9ce8d9;
+    color: #10201e;
 }
 
 /* logo start */
 .logo span {
-    color: #00b0dc;
+    color: #9ce8d9;
 }
 
 /*--------------------------------------------------------------
@@ -2584,7 +2658,7 @@ footer .copyright {
 
 /* Hero Section Animations */
 .hero-title {
-    animation: fadeInDown 0.8s ease-out, floatHover 4s ease-in-out infinite;
+    animation: fadeInDown 0.8s ease-out;
     animation-delay: 0.2s;
 }
 
@@ -2637,9 +2711,9 @@ footer .copyright {
 .timeline-item:nth-child(4) { animation-delay: 0.55s; }
 
 .timeline-item:hover {
-    transform: translateX(10px);
-    box-shadow: 0 10px 30px rgba(109, 213, 237, 0.2), inset 0 0 10px rgba(109, 213, 237, 0.08);
-    border-color: rgba(109, 213, 237, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+    border-color: rgba(156, 232, 217, 0.24);
 }
 
 .timeline-date {
@@ -2669,8 +2743,7 @@ footer .copyright {
 }
 
 .about-img:hover img {
-    transform: scale(1.05);
-    filter: brightness(1.1);
+    transform: scale(1.02);
 }
 
 .about-info p {
@@ -2708,9 +2781,9 @@ footer .copyright {
 .highlight-item:nth-child(3) { animation-delay: 0.65s; }
 
 .highlight-item:hover {
-    transform: translateX(8px);
-    background: rgba(109, 213, 237, 0.15);
-    border-color: rgba(109, 213, 237, 0.4);
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(156, 232, 217, 0.22);
 }
 
 /* Skill Chips Animation */
@@ -2728,10 +2801,10 @@ footer .copyright {
 .skill-chip:nth-child(6) { animation-delay: 0.95s; }
 
 .skill-chip:hover {
-    transform: scale(1.12) translateY(-4px);
-    background: rgba(109, 213, 237, 0.2);
-    border-color: rgba(109, 213, 237, 0.5);
-    box-shadow: 0 8px 20px rgba(109, 213, 237, 0.25);
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(156, 232, 217, 0.28);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
 
 /* Education Box Animation */
@@ -2741,9 +2814,9 @@ footer .copyright {
 }
 
 .education-box:hover {
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(109, 213, 237, 0.3);
-    transform: translateY(-4px);
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(156, 232, 217, 0.22);
+    transform: translateY(-2px);
 }
 
 /* Project Cards Animation */
@@ -2760,9 +2833,9 @@ footer .copyright {
 .project-card:nth-child(6) { animation-delay: 0.6s; }
 
 .project-card:hover {
-    transform: translateY(-12px);
-    box-shadow: 0 25px 60px rgba(109, 213, 237, 0.25), 0 0 20px rgba(109, 213, 237, 0.15);
-    border-color: rgba(109, 213, 237, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.22);
+    border-color: rgba(156, 232, 217, 0.24);
 }
 
 .project-title {
@@ -2770,7 +2843,7 @@ footer .copyright {
 }
 
 .project-card:hover .project-title {
-    color: #6dd5ed;
+    color: var(--accent);
 }
 
 .project-stack {
@@ -2778,13 +2851,13 @@ footer .copyright {
 }
 
 .project-card:hover .project-stack {
-    color: #00d9ff;
+    color: #a9c5bb;
 }
 
 /* Social Cards Animation */
 .social-card {
     animation: fadeInUp 0.6s ease-out both;
-    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .social-card:nth-child(1) { animation-delay: 0.1s; }
@@ -2796,8 +2869,8 @@ footer .copyright {
 
 .social-card:hover .bi {
     color: var(--profile-accent);
-    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--profile-accent) 65%, transparent));
-    transform: scale(1.16) rotate(6deg);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--profile-accent) 42%, transparent));
+    transform: scale(1.08);
 }
 
 .social-card:hover > .bi,
@@ -2826,6 +2899,24 @@ footer .copyright {
     }
 }
 
+@media (hover: none) {
+    .timeline-item:hover,
+    .highlight-item:hover,
+    .skill-chip:hover,
+    .education-box:hover,
+    .project-card:hover,
+    .social-card:hover,
+    .travel-route-stop:hover {
+        transform: none;
+        box-shadow: none;
+    }
+
+    .about-img:hover img {
+        filter: none;
+        transform: none;
+    }
+}
+
 /* Button Animations */
 .button {
     position: relative;
@@ -2850,7 +2941,8 @@ footer .copyright {
 
 .button:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(109, 213, 237, 0.3);
+    background-color: rgba(156, 232, 217, 0.16);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 }
 
 /* Ripple Effect */
@@ -2880,16 +2972,23 @@ footer .copyright {
     .hero-title {
         animation: fadeInDown 0.6s ease-out;
     }
-    
-    .timeline-item:hover {
-        transform: translateX(5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
     }
-    
-    .skill-chip:hover {
-        transform: scale(1.08) translateY(-3px);
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
     }
-    
-    .project-card:hover {
-        transform: translateY(-8px);
+
+    .hero-plane {
+        display: none !important;
     }
 }

@@ -200,16 +200,18 @@
    * 3D tilt effect on cards and info blocks
    */
   const tiltCards = [...document.querySelectorAll('.tilt-card')];
-  if (tiltCards.length) {
+  const canTiltCards = window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (tiltCards.length && canTiltCards) {
     tiltCards.forEach(card => {
       card.addEventListener('pointermove', (event) => {
         const rect = card.getBoundingClientRect();
         const x = event.clientX - rect.left;
         const y = event.clientY - rect.top;
-        const rotateY = ((x / rect.width) - 0.5) * 12;
-        const rotateX = (0.5 - (y / rect.height)) * 12;
+        const rotateY = ((x / rect.width) - 0.5) * 6;
+        const rotateX = (0.5 - (y / rect.height)) * 6;
 
-        card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+        card.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-3px)`;
       });
 
       card.addEventListener('pointerleave', () => {
