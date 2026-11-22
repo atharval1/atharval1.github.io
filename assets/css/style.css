@@ -3175,3 +3175,504 @@ button:focus-visible {
         transform: none;
     }
 }
+
+/* Scroll and motion accents */
+.scroll-progress {
+    background: linear-gradient(90deg, #83d8c5, #c0f1df);
+    height: 3px;
+    left: 0;
+    position: fixed;
+    top: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    width: 100%;
+    z-index: 1100;
+}
+
+.hero-visual {
+    background-size: 180% 180%;
+    animation: heroGradientDrift 24s ease-in-out infinite alternate;
+}
+
+@keyframes heroGradientDrift {
+    from { background-position: 0% 50%; }
+    to { background-position: 100% 50%; }
+}
+
+body.reveal-enabled .reveal {
+    animation: none !important;
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 500ms ease, transform 500ms ease;
+}
+
+body.reveal-enabled .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+.counter {
+    font-variant-numeric: tabular-nums;
+}
+
+.timeline {
+    --timeline-progress: 0;
+    padding-left: 1.8rem;
+    position: relative;
+}
+
+.timeline::before {
+    background: linear-gradient(to bottom, var(--accent-strong), rgba(156, 232, 217, 0.12));
+    border-radius: 999px;
+    content: "";
+    left: 0.42rem;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    transform: scaleY(var(--timeline-progress));
+    transform-origin: top;
+    width: 2px;
+}
+
+.timeline-item {
+    position: relative;
+}
+
+.timeline-item::before {
+    background: #101918;
+    border: 2px solid var(--accent-strong);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(156, 232, 217, 0.1);
+    content: "";
+    height: 0.78rem;
+    left: -2.05rem;
+    position: absolute;
+    top: 1.75rem;
+    transition: background-color 200ms ease, box-shadow 200ms ease;
+    width: 0.78rem;
+}
+
+.timeline-item.is-visible::before {
+    background: var(--accent-strong);
+    box-shadow: 0 0 0 6px rgba(156, 232, 217, 0.12);
+}
+
+.project-card {
+    --pointer-x: 50%;
+    --pointer-y: 50%;
+    isolation: isolate;
+    overflow: hidden;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.project-card::before {
+    background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(156, 232, 217, 0.15), transparent 42%);
+    content: "";
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 200ms ease;
+    z-index: 0;
+}
+
+.project-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+.project-card:hover::before {
+    opacity: 1;
+}
+
+.project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.tech-chip {
+    background: rgba(156, 232, 217, 0.07);
+    border: 1px solid rgba(156, 232, 217, 0.16);
+    border-radius: 999px;
+    color: #b9d6cb;
+    display: inline-flex;
+    font-size: 0.72rem;
+    line-height: 1.35;
+    padding: 0.28rem 0.58rem;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.project-card:hover .tech-chip {
+    background: rgba(156, 232, 217, 0.13);
+    border-color: rgba(156, 232, 217, 0.32);
+    color: #e2fff4;
+}
+
+.project-card:hover .tech-chip:nth-child(2n) {
+    transition-delay: 35ms;
+}
+
+.theme-toggle {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(156, 232, 217, 0.25);
+    border-radius: 999px;
+    color: #d7eee8;
+    cursor: pointer;
+    display: inline-flex;
+    font: inherit;
+    font-size: 0.82rem;
+    gap: 0.45rem;
+    justify-content: center;
+    padding: 0.45rem 0.75rem;
+    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(156, 232, 217, 0.13);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.theme-toggle-item {
+    padding-left: 1rem;
+}
+
+body[data-theme="light"] {
+    background: #e8efeb;
+    color: #2b3b33;
+}
+
+body[data-theme="light"] #header.header-scrolled {
+    background: rgba(248, 251, 249, 0.97);
+    box-shadow: 0 8px 24px rgba(27, 55, 45, 0.12);
+}
+
+body[data-theme="light"] #header .logo a,
+body[data-theme="light"] .navbar a {
+    color: #23382f;
+}
+
+body[data-theme="light"] #header .logo span {
+    color: #28664d;
+}
+
+body[data-theme="light"] .navbar a:hover,
+body[data-theme="light"] .navbar .active {
+    color: #23654f;
+}
+
+body[data-theme="light"] .mobile-nav-toggle,
+body[data-theme="light"] .theme-toggle {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: rgba(35, 101, 79, 0.3);
+    color: #245c49;
+}
+
+body[data-theme="light"] .navbar-mobile {
+    background: rgba(232, 241, 236, 0.97);
+}
+
+body[data-theme="light"] .navbar-mobile ul {
+    background: linear-gradient(145deg, #ffffff, #e5eee9);
+    border-color: rgba(35, 101, 79, 0.22);
+}
+
+body[data-theme="light"] .navbar-mobile a {
+    color: #23382f;
+}
+
+body[data-theme="light"] .hero-visual {
+    background-image: linear-gradient(135deg, #e3eee8 0%, #cfe3d8 55%, #b4d2c2 100%);
+}
+
+body[data-theme="light"] .hero .overlay-itro {
+    background-color: rgba(242, 248, 245, 0.02);
+}
+
+body[data-theme="light"] .hero-title,
+body[data-theme="light"] .hero-subtitle,
+body[data-theme="light"] .hero-pretitle {
+    color: #1e352b;
+}
+
+body[data-theme="light"] .hero-flight-route {
+    stroke: #365e4d;
+}
+
+body[data-theme="light"] .hero-destination {
+    background: rgba(255, 255, 255, 0.9);
+    color: #244b3a;
+}
+
+body[data-theme="light"] .hero-sidecar .hero-code-window,
+body[data-theme="light"] .hero-sidecar .hero-audio-window {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(35, 101, 79, 0.22);
+    box-shadow: 0 18px 42px rgba(34, 64, 53, 0.16);
+}
+
+body[data-theme="light"] .hero-window-bar,
+body[data-theme="light"] .hero-code-footer {
+    color: #405248;
+}
+
+body[data-theme="light"] .hero-code-window pre {
+    color: #21372d;
+}
+
+body[data-theme="light"] .hero-code-window .code-keyword {
+    color: #784b9b;
+}
+
+body[data-theme="light"] .hero-code-window .code-property {
+    color: #20517b;
+}
+
+body[data-theme="light"] .hero-code-window .code-string {
+    color: #35612d;
+}
+
+body[data-theme="light"] .hero-waveform i {
+    background: linear-gradient(180deg, #23654f, #4a8064);
+}
+
+body[data-theme="light"] .hero-audio-copy strong {
+    color: #21372d;
+}
+
+body[data-theme="light"] .hero-plane path:first-child {
+    fill: #8a6531;
+}
+
+body[data-theme="light"] .hero-plane path:last-child {
+    fill: #f3ead7;
+}
+
+body[data-theme="light"] .box-shadow-full1,
+body[data-theme="light"] .contact-card,
+body[data-theme="light"] .travel-card,
+body[data-theme="light"] .travel-route-card,
+body[data-theme="light"] .project-card,
+body[data-theme="light"] .timeline-item,
+body[data-theme="light"] .education-box,
+body[data-theme="light"] .frontend-expertise,
+body[data-theme="light"] .highlight-item,
+body[data-theme="light"] .social-card {
+    background-color: #ffffff;
+    background-image: none;
+    border-color: rgba(35, 72, 55, 0.18);
+    box-shadow: 0 16px 38px rgba(34, 64, 53, 0.12);
+}
+
+body[data-theme="light"] h1,
+body[data-theme="light"] h2,
+body[data-theme="light"] h3,
+body[data-theme="light"] h4,
+body[data-theme="light"] h5,
+body[data-theme="light"] h6,
+body[data-theme="light"] .text-white,
+body[data-theme="light"] .hero .hero-title,
+body[data-theme="light"] .hero .hero-subtitle,
+body[data-theme="light"] .travel-copy h2,
+body[data-theme="light"] .contact-intro h2,
+body[data-theme="light"] .project-title,
+body[data-theme="light"] .contact-email strong,
+body[data-theme="light"] .contact-location strong {
+    color: #21382d !important;
+}
+
+body[data-theme="light"] .about-info p,
+body[data-theme="light"] .title-box-2 h5,
+body[data-theme="light"] .about-me .lead,
+body[data-theme="light"] .contact-mf .more-info p,
+body[data-theme="light"] .list-ico li,
+body[data-theme="light"] .footer .copyright,
+body[data-theme="light"] .info-value,
+body[data-theme="light"] .project-description,
+body[data-theme="light"] .timeline-item p,
+body[data-theme="light"] .timeline-item li,
+body[data-theme="light"] .contact-intro p,
+body[data-theme="light"] .travel-copy > p:not(.travel-signoff) {
+    color: #3c5045;
+}
+
+body[data-theme="light"] .timeline-role,
+body[data-theme="light"] .project-stack,
+body[data-theme="light"] .tech-chip,
+body[data-theme="light"] .travel-interests span,
+body[data-theme="light"] .contact-email,
+body[data-theme="light"] .contact-location,
+body[data-theme="light"] .contact-link {
+    color: #304d40;
+}
+
+body[data-theme="light"] .highlight-item,
+body[data-theme="light"] .expertise-text,
+body[data-theme="light"] .travel-route-heading strong,
+body[data-theme="light"] .travel-route-stop strong,
+body[data-theme="light"] .travel-route-caption,
+body[data-theme="light"] .contact-email small,
+body[data-theme="light"] .contact-location small {
+    color: #354b3f;
+}
+
+body[data-theme="light"] .info-label,
+body[data-theme="light"] .timeline-date,
+body[data-theme="light"] .travel-eyebrow,
+body[data-theme="light"] .travel-kicker,
+body[data-theme="light"] .travel-route-heading small,
+body[data-theme="light"] .travel-route-stop small,
+body[data-theme="light"] .education-box h6,
+body[data-theme="light"] .frontend-expertise h6,
+body[data-theme="light"] .contact-eyebrow {
+    color: #225f48;
+    opacity: 1;
+}
+
+body[data-theme="light"] .travel-route-step,
+body[data-theme="light"] .travel-route-icon,
+body[data-theme="light"] .travel-route-marker,
+body[data-theme="light"] .travel-route-compass {
+    color: #28664d;
+}
+
+body[data-theme="light"] .social-card .bi {
+    color: #28664d;
+}
+
+body[data-theme="light"] .tech-chip,
+body[data-theme="light"] .travel-interests span,
+body[data-theme="light"] .contact-email,
+body[data-theme="light"] .contact-location,
+body[data-theme="light"] .contact-link,
+body[data-theme="light"] .contact-info-item {
+    background-color: #edf4ef;
+    border-color: rgba(35, 101, 79, 0.24);
+}
+
+body[data-theme="light"] .project-card::before {
+    background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(57, 127, 95, 0.16), transparent 42%);
+}
+
+body[data-theme="light"] .project-card:hover .tech-chip {
+    background: #dcece2;
+    border-color: rgba(35, 101, 79, 0.42);
+    color: #1e5039;
+}
+
+body[data-theme="light"] .hero-buttons .button.bg-white {
+    background-color: #fff !important;
+    border-color: #39765c !important;
+    color: #1f4633 !important;
+}
+
+body[data-theme="light"] .hero-buttons .button.bg-dark {
+    background: linear-gradient(135deg, #2d5a45, #214433) !important;
+    border-color: #2d5a45 !important;
+    color: #f6fbf8 !important;
+}
+
+body[data-theme="light"] .hero-buttons .button:hover {
+    box-shadow: 0 10px 24px rgba(39, 93, 72, 0.24);
+}
+
+body[data-theme="light"] .social-icon ul li a {
+    background: rgba(255, 255, 255, 0.92);
+    color: #245c49;
+}
+
+body[data-theme="light"] .social-icon ul li a:hover {
+    background: #245c49;
+    color: #fff;
+}
+
+body[data-theme="light"] .travel-signoff {
+    color: #73521e;
+}
+
+body[data-theme="light"] .travel-interests i {
+    color: #28664d;
+}
+
+body[data-theme="light"] .travel-cta {
+    background: #28664d;
+    border-color: #28664d;
+    color: #fff;
+}
+
+body[data-theme="light"] .travel-cta:hover {
+    background: #1e5039;
+    border-color: #1e5039;
+    color: #fff;
+}
+
+body[data-theme="light"] footer {
+    background: #dce8e1;
+    border-top-color: rgba(35, 101, 79, 0.24);
+    color: #2b4436;
+}
+
+body[data-theme="light"] footer .copyright {
+    color: #3c5045;
+}
+
+body[data-theme="light"] .back-to-top {
+    background: linear-gradient(145deg, #f8fcf9, #d6e8dc);
+    border-color: rgba(35, 101, 79, 0.48);
+}
+
+body[data-theme="light"] .back-to-top svg {
+    fill: #245c49;
+}
+
+body[data-theme="light"] .back-to-top-plane-window {
+    fill: #e3efe7;
+}
+
+body[data-theme="light"] .timeline-item::before {
+    background: #fff;
+}
+
+body[data-theme="light"] .timeline-item.is-visible::before {
+    background: #4a9872;
+}
+
+@media (max-width: 991px) {
+    .theme-toggle-item {
+        padding: 0.75rem 1rem;
+    }
+
+    .theme-toggle {
+        min-height: 2.75rem;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-visual {
+        animation: none !important;
+    }
+
+    body.reveal-enabled .reveal,
+    body.reveal-enabled .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .timeline::before {
+        transform: scaleY(1);
+    }
+
+    .project-card,
+    .project-card::before,
+    .tech-chip,
+    .timeline-item::before,
+    .theme-toggle {
+        transition: none;
+    }
+}

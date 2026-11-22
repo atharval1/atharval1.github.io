@@ -33,12 +33,12 @@
   const scrollListeners = new Set()
   let scrollFrameRequested = false
   let scrollListenerAttached = false
-  const onscroll = (el, listener) => {
+  const onscroll = (listener) => {
     scrollListeners.add(listener)
     if (scrollListenerAttached) return
 
     scrollListenerAttached = true
-    el.addEventListener('scroll', () => {
+    window.addEventListener('scroll', () => {
       if (scrollFrameRequested) return
       scrollFrameRequested = true
       window.requestAnimationFrame(() => {
@@ -66,7 +66,7 @@
     })
   }
   window.addEventListener('load', navbarlinksActive)
-  onscroll(document, navbarlinksActive)
+  onscroll(navbarlinksActive)
 
   /**
    * Scrolls to an element with header offset
@@ -99,7 +99,7 @@
       }
     }
     window.addEventListener('load', headerScrolled)
-    onscroll(document, headerScrolled)
+    onscroll(headerScrolled)
   }
 
   /**
@@ -115,7 +115,55 @@
       }
     }
     window.addEventListener('load', toggleBacktotop)
-    onscroll(document, toggleBacktotop)
+    onscroll(toggleBacktotop)
+  }
+
+  /**
+   * Update the reading progress and experience timeline in the shared scroll frame.
+   */
+  const updateScrollProgress = () => {
+    const progress = select('.scroll-progress')
+    if (progress) {
+      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight
+      const pageProgress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0
+      progress.style.transform = `scaleX(${Math.min(1, Math.max(0, pageProgress))})`
+    }
+
+    const timeline = select('.timeline')
+    if (timeline) {
+      const rect = timeline.getBoundingClientRect()
+      const drawPoint = window.innerHeight * 0.72
+      const timelineProgress = rect.height > 0 ? (drawPoint - rect.top) / rect.height : 0
+      timeline.style.setProperty('--timeline-progress', String(Math.min(1, Math.max(0, timelineProgress))))
+    }
+  }
+  onscroll(updateScrollProgress)
+  window.addEventListener('resize', updateScrollProgress, { passive: true })
+  updateScrollProgress()
+
+  /**
+   * Accessible dark/light theme toggle.
+   */
+  const themeToggle = select('.theme-toggle')
+  if (themeToggle) {
+    const themeIcon = themeToggle.querySelector('i')
+    const themeLabel = themeToggle.querySelector('span')
+    const setTheme = (theme) => {
+      const isLight = theme === 'light'
+      document.body.dataset.theme = isLight ? 'light' : 'dark'
+      themeToggle.setAttribute('aria-pressed', String(isLight))
+      themeToggle.setAttribute('aria-label', `Switch to ${isLight ? 'dark' : 'light'} theme`)
+      themeToggle.title = `Switch to ${isLight ? 'dark' : 'light'} theme`
+      themeIcon.className = `bi ${isLight ? 'bi-moon-stars' : 'bi-sun'}`
+      themeLabel.textContent = isLight ? 'Dark' : 'Light'
+    }
+
+    setTheme('dark')
+
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.body.dataset.theme === 'light' ? 'dark' : 'light'
+      setTheme(nextTheme)
+    })
   }
 
   /**
@@ -233,47 +281,103 @@
   }
 
   /**
-   * Scroll Animation Trigger
-   * Adds animation classes when elements enter viewport
+   * Reveal content and animate metrics only when they enter the viewport.
    */
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -100px 0px'
-  };
+  const revealElements = select(
+    '.title-box, .about-img, .info-card, .about-me > .title-box-2, .about-me > .lead, ' +
+    '.about-highlights, .skill-list, .frontend-expertise, .education-box, .timeline-item, ' +
+    '.project-card, .travel-card, .social-card, .contact-card',
+    true
+  )
+  const counters = select('.counter[data-target]', true)
+  const canAnimate = !prefersReducedMotion && 'IntersectionObserver' in window
 
-  const animationObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        // Trigger animations for different element types
-        if (entry.target.classList.contains('timeline-item')) {
-          entry.target.style.animation = 'fadeInLeft 0.6s ease-out forwards';
-        }
-        if (entry.target.classList.contains('project-card')) {
-          entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
-        }
-        if (entry.target.classList.contains('highlight-item')) {
-          entry.target.style.animation = 'fadeInLeft 0.5s ease-out forwards';
-        }
-        if (entry.target.classList.contains('social-card')) {
-          entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
-        }
-        // Don't reobserve this element
-        animationObserver.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
+  if (canAnimate) {
+    document.body.classList.add('reveal-enabled')
 
-  // Observe all animated elements
-  const animatedElements = [
-    ...select('.timeline-item', true),
-    ...select('.project-card', true),
-    ...select('.highlight-item', true),
-    ...select('.social-card', true)
-  ];
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
 
-  animatedElements.forEach(el => {
-    animationObserver.observe(el);
-  });
+    revealElements.forEach(element => {
+      element.classList.add('reveal')
+      revealObserver.observe(element)
+    })
+
+    const countObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return
+        observer.unobserve(entry.target)
+
+        const element = entry.target
+        const target = Number(element.dataset.target)
+        const decimals = Number(element.dataset.decimals || 0)
+        const suffix = element.dataset.suffix || ''
+        if (!Number.isFinite(target)) {
+          console.error('Counter target must be a valid number.', element)
+          return
+        }
+
+        const start = performance.now()
+        const duration = 1100
+        const updateCounter = (now) => {
+          const progress = Math.min(1, (now - start) / duration)
+          const easedProgress = 1 - Math.pow(1 - progress, 3)
+          const value = (target * easedProgress).toFixed(decimals)
+          element.textContent = `${value}${suffix}`
+          if (progress < 1) window.requestAnimationFrame(updateCounter)
+        }
+        window.requestAnimationFrame(updateCounter)
+      })
+    }, { threshold: 0.65 })
+
+    counters.forEach(counter => countObserver.observe(counter))
+  }
+
+  if (!canAnimate) {
+    revealElements.forEach(element => element.classList.add('is-visible'))
+  }
+
+  /**
+   * Cursor-following project tilt and glow for fine pointers.
+   */
+  const projectCards = select('.project-card', true)
+  if (projectCards.length && canTiltCards) {
+    projectCards.forEach(card => {
+      let pointerFrame = 0
+      let latestPointerEvent
+
+      card.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return
+        latestPointerEvent = event
+        if (pointerFrame) return
+
+        pointerFrame = window.requestAnimationFrame(() => {
+          pointerFrame = 0
+          const rect = card.getBoundingClientRect()
+          const x = latestPointerEvent.clientX - rect.left
+          const y = latestPointerEvent.clientY - rect.top
+          const rotateY = ((x / rect.width) - 0.5) * 5
+          const rotateX = (0.5 - (y / rect.height)) * 5
+
+          card.style.setProperty('--pointer-x', `${(x / rect.width) * 100}%`)
+          card.style.setProperty('--pointer-y', `${(y / rect.height) * 100}%`)
+          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`
+        })
+      })
+
+      card.addEventListener('pointerleave', () => {
+        if (pointerFrame) window.cancelAnimationFrame(pointerFrame)
+        pointerFrame = 0
+        card.style.transform = ''
+      })
+    })
+  }
 
   /**
    * Enhanced button hover ripple effect

@@ -40,6 +40,8 @@
 
 <body>
 
+    <div class="scroll-progress" aria-hidden="true"></div>
+
     <!-- ======= Header ======= -->
     <header id="header" class="fixed-top">
         <div class="container d-flex align-items-center justify-content-between">
@@ -54,6 +56,14 @@
                     <li><a class="nav-link scrollto" href="#Projects">Projects</a></li>
                     <li><a class="nav-link scrollto" href="#travel">Travel</a></li>
                     <li><a class="nav-link scrollto" href="#contact">Contact</a></li>
+                    <li class="theme-toggle-item">
+                        <button class="theme-toggle" type="button" aria-label="Switch to light theme"
+                            aria-pressed="false"
+                            title="Switch to light theme">
+                            <i class="bi bi-sun" aria-hidden="true"></i>
+                            <span>Light</span>
+                        </button>
+                    </li>
                 </ul>
                 <button class="bi bi-list mobile-nav-toggle" type="button" aria-label="Open navigation"
                     aria-expanded="false" aria-controls="navbar-links"></button>
@@ -146,7 +156,7 @@
                     <p class="hero-pretitle">Hello, I am</p>
                     <h1 class="hero-title">Atharva Labhasetwar</h1>
                     <p class="hero-subtitle"><span class="typed"
-                            data-typed-items="Java Full Stack Developer, Microservices Engineer, BFSI Specialist, React JS Developer">Java Full Stack Developer</span>
+                            data-typed-items="Java Full Stack Developer, Microservices Engineer, Kafka &amp; Spring Boot">Java Full Stack Developer</span>
                     </p>
                     <div class="hero-buttons mt-4">
                         <a href="#experience"
@@ -209,7 +219,8 @@
                                             <div class="info-icon"><i class="bi bi-clock-history"></i></div>
                                             <div class="info-content">
                                                 <span class="info-label">Experience</span>
-                                                <span class="info-value">4+ years</span>
+                                                <span class="info-value counter" data-target="4" data-suffix="+ years"
+                                                    aria-label="4+ years of experience">4+ years</span>
                                             </div>
                                         </div>
                                         <div class="info-card tilt-card">
@@ -245,8 +256,9 @@
                                             delivery.
                                         </p>
                                         <div class="about-highlights">
-                                            <div class="highlight-item">Delivered 12x API performance gain with JPA
-                                                Entity Graph optimization.</div>
+                                            <div class="highlight-item">Delivered <span class="counter" data-target="12"
+                                                    data-suffix="x" aria-label="12 times">12x</span> API performance gain with JPA Entity
+                                                Graph optimization.</div>
                                             <div class="highlight-item">Built Kafka event-driven services with DLQ and
                                                 retry handling for high throughput.</div>
                                             <div class="highlight-item">Implemented secure OAuth2/JWT RBAC and SSO
@@ -363,7 +375,8 @@
                                         systems, and networking.</li>
                                     <li>Built academic projects that strengthened problem-solving, teamwork, and
                                         application design skills.</li>
-                                    <li>Achieved a CGPA of 8.90/10, reflecting consistent academic performance.</li>
+                                    <li>Achieved a CGPA of <span class="counter" data-target="8.90" data-decimals="2"
+                                            data-suffix="/10" aria-label="8.90 out of 10">8.90/10</span>, reflecting consistent academic performance.</li>
                                 </ul>
                             </div>
                         </div>
@@ -388,8 +401,11 @@
                     <div class="col">
                         <div class="project-card shadow-sm">
                             <h2 class="project-title">RBCCM Capital Markets Platform</h2>
-                            <p class="project-stack">Java 21, Spring Boot 3.x, Apache Kafka, Redis, MySQL, GitHub
-                                Actions</p>
+                            <p class="project-stack" aria-label="Technologies used">
+                                <span class="tech-chip">Java 21</span><span class="tech-chip">Spring Boot 3.x</span>
+                                <span class="tech-chip">Apache Kafka</span><span class="tech-chip">Redis</span>
+                                <span class="tech-chip">MySQL</span><span class="tech-chip">GitHub Actions</span>
+                            </p>
                             <p class="project-description">Delivered high-throughput REST APIs, Kafka event streams, and
                                 caching improvements for account inquiry, liquidity management, and secure transaction
                                 processing.</p>
@@ -398,7 +414,11 @@
                     <div class="col">
                         <div class="project-card shadow-sm">
                             <h2 class="project-title">Patient Monitoring & Alert System</h2>
-                            <p class="project-stack">Spring Boot, Eureka, API Gateway, Resilience4j, MySQL</p>
+                            <p class="project-stack" aria-label="Technologies used">
+                                <span class="tech-chip">Spring Boot</span><span class="tech-chip">Eureka</span>
+                                <span class="tech-chip">API Gateway</span><span class="tech-chip">Resilience4j</span>
+                                <span class="tech-chip">MySQL</span>
+                            </p>
                             <p class="project-description">Built a fault-tolerant healthcare microservices solution with
                                 real-time patient vitals monitoring and alerting for operational safety.</p>
                         </div>
@@ -406,7 +426,11 @@
                     <div class="col">
                         <div class="project-card shadow-sm">
                             <h2 class="project-title">Grocery Shop Management System</h2>
-                            <p class="project-stack">Spring Boot, Spring Security, OAuth2, JSP, Bootstrap, MySQL</p>
+                            <p class="project-stack" aria-label="Technologies used">
+                                <span class="tech-chip">Spring Boot</span><span class="tech-chip">Spring Security</span>
+                                <span class="tech-chip">OAuth2</span><span class="tech-chip">JSP</span>
+                                <span class="tech-chip">Bootstrap</span><span class="tech-chip">MySQL</span>
+                            </p>
                             <p class="project-description">Developed a secure admin/customer grocery shopping
                                 application with role-based access control and inventory/order workflows.</p>
                         </div>
@@ -414,7 +438,10 @@
                     <div class="col">
                         <div class="project-card shadow-sm">
                             <h2 class="project-title">Health Education Microsystem</h2>
-                            <p class="project-stack">Spring Boot, React JS, Spring Cloud, Bootstrap</p>
+                            <p class="project-stack" aria-label="Technologies used">
+                                <span class="tech-chip">Spring Boot</span><span class="tech-chip">React JS</span>
+                                <span class="tech-chip">Spring Cloud</span><span class="tech-chip">Bootstrap</span>
+                            </p>
                             <p class="project-description">Built a microservices-based platform to deliver personalized
                                 health education content using modern frontend and backend services.</p>
                         </div>
@@ -422,7 +449,10 @@
                     <div class="col">
                         <div class="project-card shadow-sm">
                             <h2 class="project-title">Portfolio Website</h2>
-                            <p class="project-stack">Angular, Bootstrap, CSS</p>
+                            <p class="project-stack" aria-label="Technologies used">
+                                <span class="tech-chip">Angular</span><span class="tech-chip">Bootstrap</span>
+                                <span class="tech-chip">CSS</span>
+                            </p>
                             <p class="project-description">Created a professional portfolio application showcasing
                                 skills, experience, and project work with responsive layout and performance
                                 optimizations.</p>
@@ -431,7 +461,11 @@
                     <div class="col">
                         <div class="project-card shadow-sm">
                             <h2 class="project-title">toDoApp_pythonFlask</h2>
-                            <p class="project-stack">Python Flask, SQLite, HTML, CSS, JavaScript</p>
+                            <p class="project-stack" aria-label="Technologies used">
+                                <span class="tech-chip">Python Flask</span><span class="tech-chip">SQLite</span>
+                                <span class="tech-chip">HTML</span><span class="tech-chip">CSS</span>
+                                <span class="tech-chip">JavaScript</span>
+                            </p>
                             <p class="project-description">Built a task management web application with user
                                 authentication and persistent storage for daily productivity use.</p>
                         </div>
