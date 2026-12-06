@@ -13,10 +13,17 @@ class LinkParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        for attribute in ("href", "src"):
+        for attribute in ("href", "src", "srcset"):
             value = attributes.get(attribute)
             if value:
-                self.references.append((tag, attribute, value))
+                values = (
+                    (candidate.strip().split()[0] for candidate in value.split(","))
+                    if attribute == "srcset"
+                    else (value,)
+                )
+                self.references.extend(
+                    (tag, attribute, candidate) for candidate in values if candidate
+                )
 
 
 def validate_file(path):
