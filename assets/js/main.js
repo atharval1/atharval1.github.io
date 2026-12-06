@@ -123,17 +123,21 @@
    */
   const updateScrollProgress = () => {
     const progress = select('.scroll-progress')
+    const timeline = select('.timeline')
+    const viewportHeight = window.innerHeight
+    const scrollY = window.scrollY
+    const scrollableHeight = progress ? document.documentElement.scrollHeight - viewportHeight : 0
+    const timelineRect = timeline ? timeline.getBoundingClientRect() : null
+    const pageProgress = scrollableHeight > 0 ? scrollY / scrollableHeight : 0
+    const timelineProgress = timelineRect && timelineRect.height > 0
+      ? (viewportHeight * 0.72 - timelineRect.top) / timelineRect.height
+      : 0
+
     if (progress) {
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight
-      const pageProgress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0
       progress.style.transform = `scaleX(${Math.min(1, Math.max(0, pageProgress))})`
     }
 
-    const timeline = select('.timeline')
     if (timeline) {
-      const rect = timeline.getBoundingClientRect()
-      const drawPoint = window.innerHeight * 0.72
-      const timelineProgress = rect.height > 0 ? (drawPoint - rect.top) / rect.height : 0
       timeline.style.setProperty('--timeline-progress', String(Math.min(1, Math.max(0, timelineProgress))))
     }
   }
