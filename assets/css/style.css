@@ -228,6 +228,78 @@ a:hover {
     box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15);
 }
 
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: var(--surface-raised);
+    border: 1px solid var(--surface-border);
+    border-radius: 1.1rem;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.16);
+}
+
+.certificate-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom: 1px solid var(--surface-border);
+}
+
+.certificate-preview img {
+    display: block;
+    max-width: 100%;
+    max-height: 150px;
+    width: auto;
+    object-fit: contain;
+}
+
+.certificate-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem;
+}
+
+.certificate-issuer {
+    margin-bottom: 0.45rem;
+    color: var(--accent-strong);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.certificate-content h4 {
+    margin-bottom: 0.65rem;
+    font-size: 1.05rem;
+    line-height: 1.45;
+}
+
+.certificate-date {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+}
+
+.certificate-verify {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
 .project-title {
     font-size: 1.25rem;
     font-weight: 700;
@@ -1516,6 +1588,8 @@ a:hover {
 .navbar-mobile > ul > li:nth-child(4) { animation-delay: 0.25s; }
 .navbar-mobile > ul > li:nth-child(5) { animation-delay: 0.3s; }
 .navbar-mobile > ul > li:nth-child(6) { animation-delay: 0.35s; }
+.navbar-mobile > ul > li:nth-child(7) { animation-delay: 0.4s; }
+.navbar-mobile > ul > li:nth-child(8) { animation-delay: 0.45s; }
 
 @keyframes slideInMenuItems {
     from {
@@ -3476,6 +3550,7 @@ body[data-theme="light"] .contact-card,
 body[data-theme="light"] .travel-card,
 body[data-theme="light"] .travel-route-card,
 body[data-theme="light"] .project-card,
+body[data-theme="light"] .certificate-card,
 body[data-theme="light"] .timeline-item,
 body[data-theme="light"] .education-box,
 body[data-theme="light"] .frontend-expertise,
@@ -3485,6 +3560,20 @@ body[data-theme="light"] .social-card {
     background-image: none;
     border-color: rgba(35, 72, 55, 0.18);
     box-shadow: 0 16px 38px rgba(34, 64, 53, 0.12);
+}
+
+body[data-theme="light"] .certificate-preview {
+    background: #f2f6f3;
+    border-color: rgba(35, 72, 55, 0.14);
+}
+
+body[data-theme="light"] .certificate-issuer,
+body[data-theme="light"] .certificate-verify {
+    color: #28664d;
+}
+
+body[data-theme="light"] .certificate-date {
+    color: #596a61;
 }
 
 body[data-theme="light"] h1,

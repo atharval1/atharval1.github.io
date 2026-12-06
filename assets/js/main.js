@@ -286,7 +286,7 @@
   const revealElements = select(
     '.title-box, .about-img, .info-card, .about-me > .title-box-2, .about-me > .lead, ' +
     '.about-highlights, .skill-list, .frontend-expertise, .education-box, .timeline-item, ' +
-    '.project-card, .travel-card, .social-card, .contact-card',
+    '.project-card, .certificate-card, .travel-card, .social-card, .contact-card',
     true
   )
   const counters = select('.counter[data-target]', true)
